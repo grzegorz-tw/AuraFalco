@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-fc:
+    name: Build Flight Controller
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install ARM toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-arm-none-eabi
+
+      - name: Configure
+        run: |
+          cmake -S Aura_FC -B build/fc \
+            -DCMAKE_TOOLCHAIN_FILE=toolchains/stm32f4.cmake
+
+      - name: Build
+        run: cmake --build build/fc --parallel
+
+  build-gc:
+    name: Build Ground Controller
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure
+        run: cmake -S Aura_GC -B build/gc
+
+      - name: Build
+        run: cmake --build build/gc --parallel
