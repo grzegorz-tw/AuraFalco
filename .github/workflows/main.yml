@@ -20,8 +20,8 @@ jobs:
 
       - name: Configure
         run: |
-          cmake -S Aura_FC -B build/fc \
-            -DCMAKE_TOOLCHAIN_FILE=toolchains/stm32f4.cmake
+          cmake -S aura_fc -B build/fc \
+            -DCMAKE_TOOLCHAIN_FILE=toolchains/stm32.cmake
 
       - name: Build
         run: cmake --build build/fc --parallel
@@ -35,7 +35,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Configure
-        run: cmake -S Aura_GC -B build/gc
+        run: cmake -S aura_gc -B build/gc
 
       - name: Build
         run: cmake --build build/gc --parallel
