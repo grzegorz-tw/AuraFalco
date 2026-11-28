@@ -1,0 +1,14 @@
+set(SOURCES src/main.c)
+# list(APPEND SOURCES abc.c)
+
+add_library(common STATIC 
+	${SOURCES}
+)
+
+target_include_directories(common PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/inc
+)
+
+target_compile_features(common PUBLIC
+    c_std_11
+)
