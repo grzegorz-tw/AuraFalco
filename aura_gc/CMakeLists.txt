@@ -14,4 +14,4 @@ add_subdirectory(../common)
 
 target_include_directories(aura_gc PRIVATE
 	${CMAKE_CURRENT_SOURCE_DIR}/inc
-}
+)
