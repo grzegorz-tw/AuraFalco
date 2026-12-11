@@ -25,7 +25,7 @@ typedef enum LogLevel {
 extern const char* const LogLevelTxt[];
 
 Status NewLog(HLog* TheLog, FILE* OUT, LogLevel MinLvl);
-Status SetLogLevel(HLog* TheLog, LogLevel MinLvl);
+Status SetLogLevel(HLog TheLog, LogLevel MinLvl);
 Status LogThis(HLog TheLog, const char* message, LogLevel LogLvl);
 Status DestroyLog(HLog* TheLog);
 
