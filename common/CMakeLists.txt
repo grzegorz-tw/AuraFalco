@@ -1,5 +1,5 @@
 set(SOURCES src/log.c)
-list(APPEND SOURCES status.c)
+list(APPEND SOURCES src/status.c)
 # list(APPEND SOURCES abc.c)
 
 add_library(common STATIC 
