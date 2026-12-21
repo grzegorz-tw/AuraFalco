@@ -1,7 +1,3 @@
-set(CMAKE_SYSTEM_NAME Generic)
-set(CMAKE_SYSTEM_PROCESSOR arm)
-
-set(CMAKE_C_COMPILER arm-none-eabi-gcc)
-set(CMAKE_ASM_COMPILER arm-none-eabi-gcc)
-
-set(CMAKE_TRY_COMPILE_TARGET_TYPE STATIC_LIBRARY)
+message(FATAL_ERROR
+    "The STM32 toolchain is retired. Use the fc preset with PICO_SDK_PATH, "
+    "or the Pi AV preset with toolchains/pi-linux.cmake.")
