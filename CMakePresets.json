@@ -1,0 +1,55 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 21,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "fc-rp2350",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/fc-rp2350",
+      "cacheVariables": {
+        "AURA_TARGET": "fc",
+        "PICO_BOARD": "seeed_xiao_rp2350"
+      }
+    },
+    {
+      "name": "av-pi-native",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/av-pi-native",
+      "cacheVariables": {
+        "AURA_TARGET": "av"
+      }
+    },
+    {
+      "name": "av-pi-aarch64",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/av-pi-aarch64",
+      "toolchainFile": "${sourceDir}/toolchains/pi-linux.cmake",
+      "cacheVariables": {
+        "AURA_TARGET": "av",
+        "AURA_PI_ARCH": "aarch64",
+        "AURA_PI_SYSROOT": "$env{AURA_PI_SYSROOT}"
+      }
+    },
+    {
+      "name": "av-pi-armhf",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/av-pi-armhf",
+      "toolchainFile": "${sourceDir}/toolchains/pi-linux.cmake",
+      "cacheVariables": {
+        "AURA_TARGET": "av",
+        "AURA_PI_ARCH": "armhf",
+        "AURA_PI_SYSROOT": "$env{AURA_PI_SYSROOT}"
+      }
+    }
+  ],
+  "buildPresets": [
+    { "name": "fc-rp2350", "configurePreset": "fc-rp2350" },
+    { "name": "av-pi-native", "configurePreset": "av-pi-native" },
+    { "name": "av-pi-aarch64", "configurePreset": "av-pi-aarch64" },
+    { "name": "av-pi-armhf", "configurePreset": "av-pi-armhf" }
+  ]
+}
