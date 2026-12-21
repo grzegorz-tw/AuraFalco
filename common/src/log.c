@@ -10,7 +10,7 @@ const char* const LogLevelTxt[] = {
 struct Log {
 	FILE* Out;
 	LogLevel MinLogLvl;
-}
+};
 
 Status NewLog(HLog* TheLog, FILE* OUT, LogLevel MinLvl) {
     if (TheLog == NULL || OUT == NULL)
