@@ -7,10 +7,6 @@
 extern "C" {
 #endif
 
-typedef enum Status {
-	OK,
-	
-} Status;
 typedef struct Log Log;
 typedef Log* HLog;
 typedef enum LogLevel {
