@@ -12,3 +12,5 @@ To run the native tests from `common` with Clang
 clang -std=c11 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -I inc src/aura_config.c tests/test_aura_config.c -o test_aura_config
 ./test_aura_config
 ```
+
+The shared logger preserves its public enum values and uses an explicit severity ordering for filtering. Translate configuration log levels to the corresponding logger enum when integrating the application. The logger test can be compiled with the same flags using `src/log.c tests/test_log.c`.
