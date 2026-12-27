@@ -13,6 +13,20 @@ int main(void) {
     out = tmpfile();
 #endif
     assert(out != NULL);
+    assert(aura_config_to_log_level(AURA_CONFIG_LOG_ERROR, NULL) == STATUS_NULL_POINTER);
+    LogLevel mapped = LOG_DEBUG;
+    assert(aura_config_to_log_level(AURA_CONFIG_LOG_ERROR, &mapped) == STATUS_OK);
+    assert(mapped == LOG_ERR);
+    assert(aura_config_to_log_level(AURA_CONFIG_LOG_WARN, &mapped) == STATUS_OK);
+    assert(mapped == LOG_WARN);
+    assert(aura_config_to_log_level(AURA_CONFIG_LOG_INFO, &mapped) == STATUS_OK);
+    assert(mapped == LOG_INFO);
+    assert(aura_config_to_log_level(AURA_CONFIG_LOG_DEBUG, &mapped) == STATUS_OK);
+    assert(mapped == LOG_DEBUG);
+    mapped = LOG_WARN;
+    assert(aura_config_to_log_level((AuraConfigLogLevel)99, &mapped) == STATUS_INVALID_ARGUMENT);
+    assert(mapped == LOG_WARN);
+
     assert(NewLog(&log, out, LOG_INFO) == STATUS_OK);
     assert(NewLog(&log, out, LOG_INFO) == STATUS_ALREADY_INITIALIZED);
     assert(LogThis(log, "hidden", LOG_DEBUG) == STATUS_OK);
@@ -23,7 +37,7 @@ int main(void) {
     assert(SetLogLevel(log, LOG_LEVEL_COUNT) == STATUS_INVALID_ARGUMENT);
     assert(LogThis(log, "invalid", LOG_LEVEL_COUNT) == STATUS_INVALID_ARGUMENT);
     assert(fflush(out) == 0);
-    rewind(out);
+    assert(fseek(out, 0, SEEK_SET) == 0);
     assert(fread(contents, 1, sizeof(contents)-1u, out) > 0u);
     assert(strstr(contents, "hidden") == NULL);
     assert(strstr(contents, "[INFO] shown") != NULL);

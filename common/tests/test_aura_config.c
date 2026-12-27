@@ -3,7 +3,8 @@
 #include <string.h>
 
 int main(void) {
-    AuraConfig config, decoded;
+    AuraConfig config;
+    AuraConfig decoded;
     uint8_t bytes[AURA_CONFIG_STORAGE_SIZE] = {0};
     const uint8_t expected[] = {1u, 2u, 0xe8u, 0x03u};
     assert(aura_config_defaults(NULL) == STATUS_NULL_POINTER);

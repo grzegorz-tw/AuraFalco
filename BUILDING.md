@@ -34,6 +34,37 @@ cmake --build --preset av-pi-aarch64
 
 Without `aura_av/src/main.c`, the target is `aura_av_build_check`. It only verifies the Linux build. AV capture and encoding are not implemented. Add the application entry point at that path when available.
 
+## Host unit tests (`common`)
+
+Shared C11 modules under `common/` can be compiled and tested natively without a Pico SDK or Raspberry Pi sysroot using the `host-tests` preset (strict warnings with `-Werror` enabled automatically on Clang/GCC):
+
+```powershell
+cmake --preset host-tests
+cmake --build --preset host-tests
+ctest --preset host-tests --output-on-failure
+```
+
+You can also compile individual tests directly with Clang:
+
+```sh
+clang -std=c11 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror \
+  -I common/inc common/src/aura_config.c common/src/status.c common/tests/test_aura_config.c -o test_aura_config
+clang -std=c11 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror \
+  -I common/inc common/src/log.c common/src/status.c common/tests/test_log.c -o test_log
+```
+
+Note: `AuraConfigLogLevel` and `LogLevel` have different numeric values (`AURA_CONFIG_LOG_ERROR == 0` vs `LOG_INFO == 0`). Always convert with `aura_config_to_log_level()` from `common/inc/log.h` rather than casting directly.
+
+Python airframe study tools can be tested with:
+
+```powershell
+python -B -m unittest discover -s tools/airframe-study -p "test_*.py" -v
+```
+
 ## Migration notes
 
-The old STM32 toolchain is retired. The shared `common` library is built once per target. The legacy ground-control directory remains available for a separate migration.
+The old STM32 toolchain (`toolchains/stm32.cmake`) is retired and fails intentionally when invoked. The legacy STM32F4 vendor/HAL directories (`aura_fc/stm32/` and `aura_fc/Drivers/`, ~189 MiB total across 2,111 files) are no longer referenced by any active build target and remain only as historical reference pending removal approval.
+
+The shared `common` library is built once per target (`fc`, `av`, or `host`). The legacy ground-control Qt directory (`aura_gc/`) is not part of the active presets or CI workflow; its `CMakeLists.txt` references a missing `src/main.cpp` and uses `add_subdirectory(../common)` without a binary directory.
+
+Default GitHub Actions CI runs `host-common-tests` and `airframe-study-tests`. Cross-builds for `fc-rp2350` and `av-pi-aarch64` are not yet provisioned in CI because they require Pico SDK 2.3.0+ (`PICO_SDK_PATH`) and a Raspberry Pi target sysroot (`AURA_PI_SYSROOT`).

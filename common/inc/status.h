@@ -1,6 +1,10 @@
 #ifndef STATUS_H
 #define STATUS_H
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 typedef enum Status {
     STATUS_OK = 0,
 
@@ -29,5 +33,9 @@ typedef enum Status {
 } Status;
 
 extern const char* const StatusTxt[];
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif

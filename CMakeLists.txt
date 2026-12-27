@@ -1,8 +1,8 @@
 cmake_minimum_required(VERSION 3.21)
 
 # Select one toolchain per CMake build directory.
-set(AURA_TARGET "fc" CACHE STRING "Build target: fc or av")
-set_property(CACHE AURA_TARGET PROPERTY STRINGS fc av)
+set(AURA_TARGET "fc" CACHE STRING "Build target: fc, av, or host")
+set_property(CACHE AURA_TARGET PROPERTY STRINGS fc av host)
 
 if(AURA_TARGET STREQUAL "fc")
     set(PICO_BOARD "seeed_xiao_rp2350" CACHE STRING "Pico SDK board")
@@ -33,6 +33,10 @@ elseif(AURA_TARGET STREQUAL "av")
     endif()
     add_subdirectory(common)
     add_subdirectory(aura_av)
+elseif(AURA_TARGET STREQUAL "host")
+    project(AuraFalco VERSION 0.0.1 LANGUAGES C)
+    include(CTest)
+    add_subdirectory(common)
 else()
-    message(FATAL_ERROR "Unknown AURA_TARGET=${AURA_TARGET}. Select fc or av.")
+    message(FATAL_ERROR "Unknown AURA_TARGET=${AURA_TARGET}. Select fc, av, or host.")
 endif()

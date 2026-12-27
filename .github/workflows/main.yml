@@ -3,39 +3,51 @@ name: CI
 on:
   push:
   pull_request:
+  workflow_dispatch:
 
 jobs:
-  build-fc:
-    name: Build Flight Controller
+  host-common-tests:
+    name: Host Common C11 Tests
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install ARM toolchain
+      - name: Install build tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y gcc-arm-none-eabi
+          sudo apt-get install -y clang cmake ninja-build
 
-      - name: Configure
-        run: |
-          cmake -S aura_fc -B build/fc \
-            -DCMAKE_TOOLCHAIN_FILE=toolchains/stm32.cmake
+      - name: Configure host tests
+        env:
+          CC: clang
+        run: cmake --preset host-tests -DAURA_WARNINGS_AS_ERRORS=ON
 
-      - name: Build
-        run: cmake --build build/fc --parallel
+      - name: Build host tests
+        run: cmake --build --preset host-tests --parallel
 
-  build-gc:
-    name: Build Ground Controller
+      - name: Run host tests
+        run: ctest --preset host-tests --output-on-failure
+
+  airframe-study-tests:
+    name: Airframe Study Python Tests
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Configure
-        run: cmake -S aura_gc -B build/gc
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
 
-      - name: Build
-        run: cmake --build build/gc --parallel
+      - name: Run unit tests
+        run: python -B -m unittest discover -s tools/airframe-study -p "test_*.py" -v
+
+  # Target cross-builds are intentionally not run in default CI until external
+  # SDKs and sysroots are provisioned as runner artifacts/caches:
+  # - fc-rp2350: requires arm-none-eabi-gcc + Pico SDK 2.3.0+ (PICO_SDK_PATH)
+  # - av-pi-aarch64: requires aarch64-linux-gnu-gcc + target sysroot (AURA_PI_SYSROOT)
+  # See BUILDING.md for local build instructions.

@@ -23,6 +23,27 @@ static int log_level_rank(LogLevel level) {
     }
 }
 
+Status aura_config_to_log_level(AuraConfigLogLevel config_level, LogLevel* out_level) {
+    if (out_level == NULL)
+        return STATUS_NULL_POINTER;
+    switch (config_level) {
+    case AURA_CONFIG_LOG_ERROR:
+        *out_level = LOG_ERR;
+        return STATUS_OK;
+    case AURA_CONFIG_LOG_WARN:
+        *out_level = LOG_WARN;
+        return STATUS_OK;
+    case AURA_CONFIG_LOG_INFO:
+        *out_level = LOG_INFO;
+        return STATUS_OK;
+    case AURA_CONFIG_LOG_DEBUG:
+        *out_level = LOG_DEBUG;
+        return STATUS_OK;
+    default:
+        return STATUS_INVALID_ARGUMENT;
+    }
+}
+
 Status NewLog(HLog* log, FILE* out, LogLevel minimum) {
     HLog created;
     if (log == NULL || out == NULL)
