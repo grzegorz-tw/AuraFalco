@@ -30,10 +30,10 @@ MU_AIR = 1.7894e-5  # Pa*s, ISA sea level dynamic viscosity
 class WingGeometry:
     """Trapezoidal swept flying-wing planform parameters."""
 
-    span_m: float = 1.60
-    root_chord_m: float = 0.40
-    tip_chord_m: float = 0.21
-    sweep_le_deg: float = 24.0
+    span_m: float = 1.50
+    root_chord_m: float = 0.380
+    tip_chord_m: float = 0.195
+    sweep_le_deg: float = 22.0
     washout_deg: float = 2.0  # geometric twist, tip trailing edge up
     airfoil_name: str = "MH45"
     thickness_ratio: float = 0.0985

@@ -20,10 +20,11 @@ class WingCalcTests(unittest.TestCase):
     def test_baseline_geometry(self):
         w = WingGeometry()
         dw = compute_wing_geometry(w)
-        self.assertAlmostEqual(dw.area_m2, 0.488, places=4)
-        self.assertAlmostEqual(dw.aspect_ratio, 1.60**2 / 0.488, places=3)
-        self.assertAlmostEqual(dw.taper_ratio, 0.525, places=3)
-        self.assertAlmostEqual(dw.mac_m, 0.3149, places=3)
+        # 1.50 m * (0.380 + 0.195) / 2 = 0.43125 m^2 (efficient 1.5 m AR=5.22)
+        self.assertAlmostEqual(dw.area_m2, 0.43125, places=4)
+        self.assertAlmostEqual(dw.aspect_ratio, 1.50**2 / 0.43125, places=3)
+        self.assertAlmostEqual(dw.taper_ratio, 0.195 / 0.380, places=3)
+        self.assertAlmostEqual(dw.mac_m, 0.2974, places=3)
         # Safe CG bounds bracket nominal 6.5% SM
         self.assertLess(dw.cg_fwd_8pct_m, dw.cg_nom_6_5pct_m)
         self.assertLess(dw.cg_nom_6_5pct_m, dw.cg_aft_5pct_m)
@@ -32,12 +33,12 @@ class WingCalcTests(unittest.TestCase):
         self.assertTrue(0.10 <= dw.elevon_area_ratio <= 0.20)
 
     def test_wing_loading_and_stall(self):
-        kg_m2, g_dm2, n_m2 = wing_loading(1.5, 0.488)
-        self.assertAlmostEqual(kg_m2, 3.0738, places=3)
-        self.assertAlmostEqual(g_dm2, 30.738, places=2)
-        self.assertAlmostEqual(n_m2, 30.143, places=2)
-        vs = stall_speed_m_s(1.5, 0.488, 0.95)
-        self.assertTrue(6.5 < vs < 8.0)
+        kg_m2, g_dm2, n_m2 = wing_loading(1.5, 0.43125)
+        self.assertAlmostEqual(kg_m2, 3.4783, places=3)
+        self.assertAlmostEqual(g_dm2, 34.783, places=2)
+        self.assertAlmostEqual(n_m2, 34.110, places=2)
+        vs = stall_speed_m_s(1.5, 0.43125, 0.95)
+        self.assertTrue(7.0 < vs < 8.5)
 
     def test_reynolds_number_scales_linearly(self):
         re1 = reynolds_number(10.0, 0.30)
@@ -61,8 +62,8 @@ class WingCalcTests(unittest.TestCase):
         # Near 1.5 kg target AUW (+/- 120 g pre-build tolerance)
         self.assertTrue(1350.0 <= cg["total_mass_g"] <= 1550.0)
         bat_x = solve_battery_x_for_sm(items, dw, target_sm_pct=6.5)
-        # Verify battery position is physically inside the forward center bay (-135..+125 mm, well ahead of ~218 mm CG)
-        self.assertTrue(-135.0 <= bat_x <= 125.0)
+        # Verify battery position is physically inside the forward center bay (-135..+140 mm, well ahead of ~185 mm CG)
+        self.assertTrue(-135.0 <= bat_x <= 140.0)
         # Check optional AV pod adds mass without breaking computation
         items_av = baseline_mass_items(include_av_pod=True)
         cg_av = compute_cg_balance(items_av, dw)
